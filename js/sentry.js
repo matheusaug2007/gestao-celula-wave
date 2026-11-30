@@ -5,7 +5,10 @@
 
    Privacidade: este sistema guarda dados pessoais de membros.
    Nenhum dado pessoal pode ir para o Sentry:
-   - sendDefaultPii desligado (sem IP, cookies, headers de usuário)
+   - sendDefaultPii desligado (sem cookies, headers de usuário)
+   - Session Replay e tracing desligados (loader + taxas em 0)
+   - IP: o Sentry infere o IP no servidor; ative "Prevent Storing of IP
+     Addresses" nas configurações do projeto (Security & Privacy)
    - nenhum Sentry.setUser()
    - breadcrumbs de console/clique/digitação descartados
    - query string de requisições removida (Supabase usa ?email=eq.…)
@@ -33,6 +36,11 @@
 
       // Nunca enviar PII (IP, cookies, dados de usuário).
       sendDefaultPii: false,
+
+      // Sem gravação de tela nem tracing: o app exibe dados de membros.
+      replaysSessionSampleRate: 0,
+      replaysOnErrorSampleRate: 0,
+      tracesSampleRate: 0,
 
       beforeBreadcrumb: function (breadcrumb) {
         // Console, cliques e digitação podem conter nomes/e-mails de membros.
