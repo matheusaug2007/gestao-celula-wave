@@ -45,6 +45,15 @@ Este projeto já está configurado para deploy instantâneo na **Vercel** (`verc
 
 ---
 
+## 🐞 Monitoramento de Erros (Sentry)
+
+Os erros de JavaScript do site são enviados ao projeto `gestao-celula-wave` (organização `projetinhos`) no Sentry. A configuração fica em `js/sentry.js` e o SDK é carregado pelo script loader no `index.html`.
+
+* **Sem dados pessoais**: `sendDefaultPii` desligado, sem `setUser`, sem breadcrumbs de console/clique/digitação, query strings removidas e e-mails mascarados nas mensagens de erro.
+* **Testar**: abra o site, abra o Console do navegador (F12) e rode `setTimeout(() => { throw new Error('Teste Sentry') })`. O erro aparece em *Issues* no Sentry em poucos segundos.
+
+---
+
 ## 🔒 Autenticação & Banco de Dados
 
 * **Supabase Client**: Integrado ao projeto Supabase (`dkdtgdmcmvofolukynri`).
